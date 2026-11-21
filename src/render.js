@@ -353,7 +353,7 @@ export function renderShell({ site, groups, projects, crew, contact, duo }) {
       'mods',
       g.mods.title,
       `<div class="items">${mods.map(siteItem).join('\n')}</div>
-    ${row(`KH mods<span class="cap-long">: free, and no game files are hosted. each builds from your own copy of the game</span>`, mods.map((p, i) => cart(p, i)).join(''), 'carts--sites carts--mods')}`,
+    ${row(`KH mods<span class="cap-long">: free, and no game files are hosted. each works from your own copy of the game</span>`, mods.map((p, i) => cart(p, i)).join(''), 'carts--sites carts--mods')}`,
     )}
     ${panel(
       'contact',

@@ -61,7 +61,7 @@ export const groups = [
   { id: 'games', title: 'Games', line: 'Games I make. Free, in the browser, keyboard or controller.' },
   { id: 'sites', title: 'Sites I built', line: 'Websites I made: my own Solscape, and sites for other people’s projects.' },
   { id: 'code', title: 'Code', line: 'Reverse engineering and tools.' },
-  { id: 'mods', title: 'Kingdom Hearts mods', line: 'Free Kingdom Hearts mods. No game files are hosted: each one builds from your own copy of the game.' },
+  { id: 'mods', title: 'Kingdom Hearts mods', line: 'Free Kingdom Hearts mods and tools. No game files are hosted: each one works from your own copy of the game.' },
 ];
 
 const MAIN_CAST = ['4764', '652', '3704', '3710'];
@@ -751,7 +751,7 @@ export const projects = [
     kindPhone: 'KH2 Final Mix as Roxas, to the end',
     boot: 'Builder, v1.2.3', // phones: the short line on its monitor and caption (the long one widens the monitor)
     blurb:
-      'Nobody May Cry’s Roxas campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the PS2 version’s extra fights and rules brought back. Version 1.2.3 repairs the Holo-Missions (packages 1 to 4) and fixes the Land of Dragons Summit, Zexion, the menus, the Xion pause screen, the HUD and save points. There are four modes: Critical, Less Than Nothing, Xion Knows Best and Xion Always Cries. An in-game settings menu has cheats, and you can switch between Roxas and Xion. It is for PC (Steam KH 1.5+2.5) and installs with the OpenKH mods manager. The release is a builder: it makes the mod from the copy of the game you own, so no game files are passed around.',
+      'Nobody May Cry’s Roxas campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the final battles’ PS2 resistance and one-HP rules restored. In version 1.2.3 the three Holo-Missions on the computer in Merlin’s House work from start to finish. It also fixes the Land of Dragons Summit, Zexion, the menus, the Xion pause screen, the HUD and save points. The standard build has four difficulties: Beginner, Standard, Critical and Less Than Nothing. The optional HD Xion pack adds two more modes, Xion Knows Best and Xion Always Cries, and switching between Roxas and Xion. An in-game settings menu has cheats. It is for PC (Steam KH 1.5+2.5) and installs with the OpenKH mods manager. The repository is a builder: it makes the mod from the copy of the game you own, so no game files are passed around.',
     url: 'https://github.com/dexedrne/roxas-may-cry',
     // github.com refuses framing
     frame: false,
@@ -776,11 +776,11 @@ export const projects = [
     slug: 'xion-always-cries',
     group: 'mods',
     name: 'Xion Always Cries',
-    kind: 'Playable Xion, built into Roxas May Cry (PC)',
-    kindPhone: 'Playable Xion, in Roxas May Cry',
-    boot: 'In Roxas May Cry',
+    kind: 'Playable Xion, an optional pack for Roxas May Cry (PC)',
+    kindPhone: 'Playable Xion, for Roxas May Cry',
+    boot: 'Optional Xion pack',
     blurb:
-      'The Xion side of Roxas May Cry: it lives inside that mod. Xion is playable in Roxas’s place, on his skeleton and moves, with her own menu names and battle voice, hooded or not. She has two modes of her own: Xion Knows Best, with Critical rules, and Xion Always Cries, with Less Than Nothing rules. The HD Xion is one extra build step, made on your PC from your own copy of Kingdom Hearts III.',
+      'The Xion side of Roxas May Cry: an optional pack made with that mod’s builder. The HD Xion pack adds Xion as a playable character in two looks, hooded or not, switching between Roxas and Xion, and two modes: Xion Knows Best and Xion Always Cries. Both looks use the HUD, shop faces and voice banks from your own Kingdom Hearts II and Nobody May Cry files. It is made on your PC from your own copy of Kingdom Hearts III: export her model with UE Viewer, convert it with Blender, then run the builder again with the looks.',
     url: 'https://github.com/dexedrne/roxas-may-cry#optional-hd-xion',
     frame: false,
     links: [
@@ -890,7 +890,7 @@ export const projects = [
     kindPhone: 'KH2 progress flags as text',
     boot: 'Flags as text',
     blurb:
-      'A Python script that compiles a Progress Flag Script, a plain text file, into the hex format Kingdom Hearts II Final Mix reads, and decompiles one back. It can also take a whole 00progress.bin apart into a folder of scripts and build it again, so you can extract, edit the scripts in a text editor, and build. Decompiling a file and compiling the result gives back the same file, byte for byte, and the tool checks that itself every time. It needs Python 3.9 or newer and nothing else.',
+      'A Python script that compiles a Progress Flag Script, a plain text file, into the hex format Kingdom Hearts II Final Mix reads, and decompiles one back. It can also take a whole 00progress.bin apart into a folder of scripts and build it again, so you can extract, edit the scripts in a text editor, and build. Decompiling a file and compiling the result gives back the same file, byte for byte, and the tool checks that itself every time. It needs Python 3.9 or newer and nothing else. The compiler comes from the Nobody May Cry project; this fork adds decompiling and the whole-file extract and build.',
     url: 'https://github.com/dexedrne/KH2-Progress-Flag-Compiler',
     frame: false,
     links: [
@@ -1383,6 +1383,8 @@ export function playsIn(projects, num) {
 export function shortUrl(href) {
   const u = new URL(href);
   const parts = u.pathname.replace(/\/index\.html?$/, '').split('/').filter(Boolean);
+  // A branch or file page of a GitHub repository reads as the repository: "github.com/owner/repo".
+  if (u.host === 'github.com' && /^(tree|blob)$/.test(parts[2] || '')) parts.length = 2;
   // Deep links read as host/…/last-segment so the card line stays short.
   const path = parts.length > 2 ? `/…/${parts[parts.length - 1]}` : parts.map((p) => `/${p}`).join('');
   return u.host.replace(/^www\./, '') + path;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { site, groups, projects, crew, contact, duo } from '../src/projects.js';
+import { site, groups, projects, crew, contact, duo, shortUrl } from '../src/projects.js';
 import { renderShell } from '../src/render.js';
 import { launchUrl } from '../src/ask/actions.js';
 
@@ -48,7 +48,10 @@ test('the seven mods, in order, each with a repository page as its main link', (
     ['days', 'days-iphone', 'https://github.com/dexedrne/khdays-port/tree/ios'],
   ]);
   assert.match(rmc.kind + rmc.blurb, /1\.2\.3/);
-  assert.match(rmc.blurb, /Critical, Less Than Nothing, Xion Knows Best and Xion Always Cries/);
+  assert.match(rmc.blurb, /four difficulties: Beginner, Standard, Critical and Less Than Nothing/);
+  assert.match(rmc.blurb, /optional HD Xion pack adds two more modes, Xion Knows Best and Xion Always Cries/);
+  assert.match(projects.find(p => p.cmd === 'xion').kind, /optional pack/);
+  assert.deepEqual(mods.map(p => shortUrl(p.url)).slice(-2), ['github.com/dexedrne/KH2-Progress-Flag-Compiler', 'github.com/dexedrne/khdays-port']);
   assert.match(rmc.blurb, /OpenKH mods manager/);
   assert.match(projects.find(p => p.cmd === 'days').kind, /work in progress/);
   assert.match(projects.find(p => p.cmd === 'recomp').kind, /iPhone, macOS, Linux/);
