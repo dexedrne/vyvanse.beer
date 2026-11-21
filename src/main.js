@@ -107,7 +107,7 @@ function phoneMarkup() {
       shelf.append($('.menu', info), $('.fine', info));
       info.append(shelf);
     }
-    if (p?.group === 'sites' || p?.group === 'code') {
+    if (p?.group === 'sites' || p?.group === 'code' || p?.group === 'mods') {
       if (p.phoneImage) $('.visual--site img', item).src = p.phoneImage;
       if (p.boot) $('.monitor__bar span', item).textContent = p.boot;
       $('[data-act] .play__label', item).textContent = 'Open';
@@ -139,9 +139,10 @@ function phoneMarkup() {
   phoneNodes.added.push(floor);
 }
 
-const TABS = ['games', 'crew', 'sites', 'code', 'contact'];
-// the tabs laid out like Sites: a monitor, the words and grey cartridges (Code is reverse engineering and tools)
-const SITELIKE = ['sites', 'code'];
+const TABS = ['games', 'crew', 'sites', 'code', 'mods', 'contact'];
+// the tabs laid out like Sites: a monitor, the words and grey cartridges (Code is reverse engineering and tools,
+// mods is the Kingdom Hearts mods)
+const SITELIKE = ['sites', 'code', 'mods'];
 // Games: one cartridge per game, each a list of its editions (src/projects.js, `of`)
 const SHELF = shelf(projects);
 const PACKS = crew.assets?.packs ?? [];
@@ -151,6 +152,7 @@ const LISTS = {
   crew: [...crew.members, ...(crew.npcs ?? []), ...PACKS],
   sites: projects.filter((p) => p.group === 'sites'),
   code: projects.filter((p) => p.group === 'code'),
+  mods: projects.filter((p) => p.group === 'mods'),
   contact: $$('#contact .mi'),
 };
 const S = {
@@ -159,6 +161,7 @@ const S = {
   crew: Math.max(0, crew.members.findIndex((m) => m.featured)),
   sites: 0,
   code: 0,
+  mods: 0,
   contact: 0,
 };
 
@@ -805,7 +808,7 @@ function openSheet() {
   const more = isPack(p) ? [
     { ...crew.assets.all, download: true, detail: crew.assets.all.size },
     { label: 'every file on GitHub', href: release },
-  ] : p.links.slice(1).concat({ label: `${new URL(p.url).host} in a new tab`, href: gameUrl(p.url), main: true });
+  ] : p.links.slice(1).concat({ label: `${new URL(p.url).host} in a new tab`, href: launchUrl(p), main: true });
   for (const link of more) {
     const li = document.createElement('li');
     const a = Object.assign(document.createElement('a'), { href: link.href, textContent: link.label });
@@ -1285,7 +1288,7 @@ for (const ev of ['touchstart', 'touchmove']) screen.addEventListener(ev, e => {
 screen.addEventListener('gesturestart', e => mode() === 'menu' && e.preventDefault());
 screen.addEventListener('contextmenu', e => mode() === 'menu' && !e.target.closest('input, textarea') && e.preventDefault());
 
-// ---- the address bar keeps your place: #games/rbgo, #crew/85, #sites/sanic, #code/txra, #contact, #tip ----
+// ---- the address bar keeps your place: #games/rbgo, #crew/85, #sites/sanic, #code/txra, #mods/rmc, #contact, #tip ----
 
 function save() {
   if (player.current) return;
@@ -1313,7 +1316,7 @@ function load() {
   } else if (id && t === 'crew') {
     const j = LISTS.crew.findIndex((x) => x.slug === id || (x.num ?? x.id) === id);
     if (j >= 0) S.crew = j;
-  } else if (id && (t === 'games' || t === 'sites' || t === 'code')) {
+  } else if (id && (t === 'games' || t === 'sites' || t === 'code' || t === 'mods')) {
     const p = projects.find((x) => x.group === t && named(x));
     if (p) locate(p);
   }
@@ -1337,7 +1340,7 @@ function hints() {
   const k = (n) => `<span class="g g--${n}">${input.glyph(n)}</span>`;
   const pad = input.scheme === 'ps' || input.scheme === 'xbox';
   const pack = S.tab === 'crew' && isPack(LISTS.crew[S.crew]);
-  const verb = { games: 'play', crew: pack ? 'get pack' : LISTS.crew[S.crew].download ? 'get model' : 'say hello', sites: 'open', code: 'open', contact: 'pick' }[S.tab];
+  const verb = { games: 'play', crew: pack ? 'get pack' : LISTS.crew[S.crew].download ? 'get model' : 'say hello', sites: 'open', code: 'open', mods: 'open', contact: 'pick' }[S.tab];
   const nav = S.tab === 'contact' ? 'vmove' : 'move';
   const hint = (rank, html) => `<span class="hint" data-rank="${rank}">${html}</span>`;
   if (phone.matches && !moving) {

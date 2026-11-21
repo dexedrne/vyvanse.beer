@@ -26,6 +26,7 @@ const TABS = [
   { id: 'crew', label: 'Crew', icon: 'crew' },
   { id: 'sites', label: 'Sites', icon: 'site' },
   { id: 'code', label: 'Code', icon: 'code' },
+  { id: 'mods', label: 'KH mods', icon: 'mods' },
   { id: 'contact', label: 'Contact', icon: 'dm' },
 ];
 
@@ -266,6 +267,8 @@ export function renderShell({ site, groups, projects, crew, contact, duo }) {
   const sites = projects.filter((p) => p.group === 'sites');
   // Code (reverse engineering, tools): the same monitor, words and grey cartridges as Sites
   const code = projects.filter((p) => p.group === 'code');
+  // KH mods: laid out the same way again; every link on them is a page on GitHub
+  const mods = projects.filter((p) => p.group === 'mods');
   const g = Object.fromEntries(groups.map((x) => [x.id, x]));
   const [host, ...tld] = site.name.split('.');
   const lead = games.find((p) => p.featured) || games[0];
@@ -345,6 +348,12 @@ export function renderShell({ site, groups, projects, crew, contact, duo }) {
       g.code.title,
       `<div class="items">${code.map(siteItem).join('\n')}</div>
     ${row(`code<span class="cap-long">: reverse engineering and tools</span>`, code.map((p, i) => cart(p, i)).join(''), 'carts--sites carts--code')}`,
+    )}
+    ${panel(
+      'mods',
+      g.mods.title,
+      `<div class="items">${mods.map(siteItem).join('\n')}</div>
+    ${row(`KH mods<span class="cap-long">: free, and no game files are hosted. each builds from your own copy of the game</span>`, mods.map((p, i) => cart(p, i)).join(''), 'carts--sites carts--mods')}`,
     )}
     ${panel(
       'contact',

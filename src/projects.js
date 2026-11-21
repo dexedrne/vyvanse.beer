@@ -1,6 +1,6 @@
 // Single source of truth for the game-select screen and the terminal.
 //
-// The screen (games, crew, sites, contact) is rendered into index.html at build time from this
+// The screen (games, crew, sites, code, KH mods, contact) is rendered into index.html at build time from this
 // file (see src/render.js), so every game, model download and link is plain HTML before any JS
 // runs. The menu (src/main.js) and Radbro OS (src/os/) read the same data at runtime.
 //
@@ -8,7 +8,7 @@
 //   cmd       terminal name: `open <cmd>`, `info <cmd>`. Lowercase, no spaces.
 //   aliases   optional extra names the terminal accepts
 //   slug      anchor id on the page (vyvanse.beer/#slug)
-//   group     'games', 'sites' or 'code' (see `groups`); a code project is laid out like a site
+//   group     'games', 'sites', 'code' or 'mods' (see `groups`); a code project or a mod is laid out like a site
 //   name      display name
 //   twoLines  games only: true for a two-word name too long for one line. The
 //             menu's wordmark then sets it on two balanced lines, still fitted to its column, instead
@@ -61,6 +61,7 @@ export const groups = [
   { id: 'games', title: 'Games', line: 'Games I make. Free, in the browser, keyboard or controller.' },
   { id: 'sites', title: 'Sites I built', line: 'Websites I made: my own Solscape, and sites for other people’s projects.' },
   { id: 'code', title: 'Code', line: 'Reverse engineering and tools.' },
+  { id: 'mods', title: 'Kingdom Hearts mods', line: 'Free Kingdom Hearts mods. No game files are hosted: each one builds from your own copy of the game.' },
 ];
 
 const MAIN_CAST = ['4764', '652', '3704', '3710'];
@@ -737,6 +738,201 @@ export const projects = [
       width: 1600,
       height: 840,
       alt: 'Two screens from the native PC build of Tokyo Xtreme Racer Advance: the title screen, with the green Xtreme Racer logo over two cars, and the start of a battle on a night highway, a purple car behind the rival White Shark.',
+    },
+  },
+  // KH mods: every link is a page on GitHub, never a file. Card art is cut from the paintings (scripts/khmods-art.py).
+  {
+    cmd: 'rmc',
+    aliases: ['roxas', 'roxas-may-cry', 'roxasmaycry'],
+    slug: 'roxas-may-cry',
+    group: 'mods',
+    name: 'Roxas May Cry',
+    kind: 'Kingdom Hearts II as Roxas, to the end: builder 1.2.3 (PC)',
+    kindPhone: 'KH2 Final Mix as Roxas, to the end',
+    boot: 'Builder, v1.2.3', // phones: the short line on its monitor and caption (the long one widens the monitor)
+    blurb:
+      'Nobody May Cry’s Roxas campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the PS2 version’s extra fights and rules brought back. Version 1.2.3 repairs the Holo-Missions (packages 1 to 4) and fixes the Land of Dragons Summit, Zexion, the menus, the Xion pause screen, the HUD and save points. There are four modes: Critical, Less Than Nothing, Xion Knows Best and Xion Always Cries. An in-game settings menu has cheats, and you can switch between Roxas and Xion. It is for PC (Steam KH 1.5+2.5) and installs with the OpenKH mods manager. The release is a builder: it makes the mod from the copy of the game you own, so no game files are passed around.',
+    url: 'https://github.com/dexedrne/roxas-may-cry',
+    // github.com refuses framing
+    frame: false,
+    links: [
+      { label: 'Builder on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry' },
+      { label: 'Build and install', href: 'https://github.com/dexedrne/roxas-may-cry#build-and-install' },
+      { label: 'OpenKH on GitHub', href: 'https://github.com/OpenKH/OpenKh' },
+    ],
+    thumb: '/img/thumb/roxas-may-cry.webp',
+    accent: '#f2a65a',
+    phoneImage: '/img/roxas-may-cry-phone.webp',
+    image: {
+      src: '/img/art/roxas-may-cry.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of two pale blue ice cream bars on a napkin on a stone ledge, over a hillside town of terracotta roofs at sunset, with the title Roxas May Cry lettered across the purple sky.',
+    },
+  },
+  {
+    cmd: 'xion',
+    aliases: ['xac', 'xion-always-cries', 'xionalwayscries'],
+    slug: 'xion-always-cries',
+    group: 'mods',
+    name: 'Xion Always Cries',
+    kind: 'Playable Xion, built into Roxas May Cry (PC)',
+    kindPhone: 'Playable Xion, in Roxas May Cry',
+    boot: 'In Roxas May Cry',
+    blurb:
+      'The Xion side of Roxas May Cry: it lives inside that mod. Xion is playable in Roxas’s place, on his skeleton and moves, with her own menu names and battle voice, hooded or not. She has two modes of her own: Xion Knows Best, with Critical rules, and Xion Always Cries, with Less Than Nothing rules. The HD Xion is one extra build step, made on your PC from your own copy of Kingdom Hearts III.',
+    url: 'https://github.com/dexedrne/roxas-may-cry#optional-hd-xion',
+    frame: false,
+    links: [
+      { label: 'HD Xion steps on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry#optional-hd-xion' },
+      { label: 'Roxas May Cry on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry' },
+    ],
+    thumb: '/img/thumb/xion-always-cries.webp',
+    accent: '#8fa8e6',
+    phoneImage: '/img/xion-always-cries-phone.webp',
+    image: {
+      src: '/img/art/xion-always-cries.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of a folded black hooded coat and a small seashell on a stone ledge, with a grey-blue city skyline and a pale full moon behind, and the title Xion Always Cries lettered across the sky.',
+    },
+  },
+  {
+    cmd: 'nmc',
+    aliases: ['nmc-fixed', 'nmcfixed', 'nobody-may-cry'],
+    slug: 'nmc-fixed',
+    group: 'mods',
+    name: 'NMC Fixed',
+    kind: 'The original Nobody May Cry mod, repaired to the end (PC)',
+    kindPhone: 'Nobody May Cry, repaired',
+    boot: 'KH2 mod, repaired',
+    blurb:
+      'NMC Fixed 1.2 is the original Nobody May Cry mod for the Steam edition of Kingdom Hearts II Final Mix, with repairs from the story campaign through the ending and the postgame. The Summit duel in Land of Dragons gives you control, the late game and the castle ascent are repaired, the castle encounters get their PS2 rules back, and the postgame’s Cavern of Remembrance, Absent Silhouette books, Data Marluxia and Mushroom XIII encounters are fixed. It plays as Roxas on Beginner, Standard, Critical or Less Than Nothing, with a settings menu for cheats and EXP and drop rates. Add the repository in the OpenKH mods manager, then run its builder once against your own copy of the game.',
+    url: 'https://github.com/dexedrne/NMC-Fixed',
+    frame: false,
+    links: [
+      { label: 'NMC Fixed on GitHub', href: 'https://github.com/dexedrne/NMC-Fixed' },
+      { label: 'Install steps', href: 'https://github.com/dexedrne/NMC-Fixed#install' },
+    ],
+    thumb: '/img/thumb/nmc-fixed.webp',
+    accent: '#9db8ee',
+    phoneImage: '/img/nmc-fixed-phone.webp',
+    image: {
+      src: '/img/art/nmc-fixed.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of a folded black coat on a rain-soaked rooftop ledge at night, with tall pale skyscrapers and a full moon behind the rain.',
+    },
+  },
+  {
+    cmd: 'recomp',
+    aliases: ['nmc-recomp', 'recompiled', 'khnmc'],
+    slug: 'nmc-recomp',
+    group: 'mods',
+    name: 'Nobody May Cry: Recompiled',
+    kind: 'KH2 and Nobody May Cry, recompiled: iPhone, macOS, Linux',
+    kindPhone: 'KH2 and Nobody May Cry, recompiled',
+    boot: 'iPhone, macOS, Linux',
+    blurb:
+      'Kingdom Hearts II Final Mix with the Nobody May Cry mod, statically recompiled from the PC executable to run natively on iPhone, macOS and Linux, with no emulator and no Windows. The executable is lifted to C function by function, 38,242 of them, and runs on a hand-written runtime that stands in for Windows. The mod is ported into it: 40 function hooks, 87 static edits, 114 added script calls and the four difficulties. On iPhone it is playable with a controller at 60 fps, with sound. Nothing from the game or the mod is in the repository: the lifted code and the data are made locally from your own copies.',
+    url: 'https://github.com/dexedrne/nmc-recomp',
+    frame: false,
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/dexedrne/nmc-recomp' },
+      { label: 'Where it stands', href: 'https://github.com/dexedrne/nmc-recomp#where-it-stands' },
+      { label: 'How it works', href: 'https://github.com/dexedrne/nmc-recomp#how-it-works' },
+    ],
+    thumb: '/img/thumb/nmc-recomp.webp',
+    accent: '#c9a8f0',
+    phoneImage: '/img/nmc-recomp-phone.webp',
+    image: {
+      src: '/img/art/nmc-recomp.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of a misty underground cavern: old stone pillars and arches, glowing pale crystals by still water, and a stone stair leading up into warm light.',
+    },
+  },
+  {
+    cmd: 'kh2save',
+    aliases: ['save-converter', 'saveconverter', 'kh2fm-save-converter'],
+    slug: 'kh2fm-save-converter',
+    group: 'mods',
+    name: 'kh2fm-save-converter',
+    kind: 'Bring a PS2 (PCSX2) Final Mix save to Steam',
+    kindPhone: 'PS2 save to Steam, KH2 Final Mix',
+    boot: 'PS2 save to Steam',
+    blurb:
+      'Brings one Kingdom Hearts II Final Mix campaign from a PCSX2 memory card into a Load Game slot on Steam. It needs Python 3.9 or newer, a Japanese Final Mix memory card and an existing Steam save, and everything runs locally with the Python standard library. The campaign carries its recorded progress, inventory and stats. The Steam system file and the other slots are kept, and a timestamped backup is written beside the Steam file before saving. One option migrates a known checkpoint from the PS2 version of Nobody May Cry.',
+    url: 'https://github.com/dexedrne/kh2fm-save-converter',
+    frame: false,
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/dexedrne/kh2fm-save-converter' },
+      { label: 'Windows quick start', href: 'https://github.com/dexedrne/kh2fm-save-converter#windows-quick-start' },
+      { label: 'FAQ', href: 'https://github.com/dexedrne/kh2fm-save-converter#faq' },
+    ],
+    thumb: '/img/thumb/kh2fm-save-converter.webp',
+    accent: '#f58f7c',
+    phoneImage: '/img/kh2fm-save-converter-phone.webp',
+    image: {
+      src: '/img/art/kh2fm-save-converter.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of an empty beach at sunset: gentle waves, a seashell and two bare wooden ice cream sticks in the sand, and one palm tree far off.',
+    },
+  },
+  {
+    cmd: 'flags',
+    aliases: ['flag-compiler', 'progress-flags', 'kh2-progress-flag-compiler'],
+    slug: 'kh2-progress-flag-compiler',
+    group: 'mods',
+    name: 'KH2 Progress Flag Compiler',
+    kind: 'KH2 progress flags as readable scripts, and back',
+    kindPhone: 'KH2 progress flags as text',
+    boot: 'Flags as text',
+    blurb:
+      'A Python script that compiles a Progress Flag Script, a plain text file, into the hex format Kingdom Hearts II Final Mix reads, and decompiles one back. It can also take a whole 00progress.bin apart into a folder of scripts and build it again, so you can extract, edit the scripts in a text editor, and build. Decompiling a file and compiling the result gives back the same file, byte for byte, and the tool checks that itself every time. It needs Python 3.9 or newer and nothing else.',
+    url: 'https://github.com/dexedrne/KH2-Progress-Flag-Compiler',
+    frame: false,
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/dexedrne/KH2-Progress-Flag-Compiler' },
+      { label: 'Commands', href: 'https://github.com/dexedrne/KH2-Progress-Flag-Compiler#commands' },
+      { label: 'The round-trip guarantee', href: 'https://github.com/dexedrne/KH2-Progress-Flag-Compiler#the-round-trip-guarantee' },
+    ],
+    thumb: '/img/thumb/kh2-progress-flag-compiler.webp',
+    accent: '#dba843',
+    phoneImage: '/img/kh2-progress-flag-compiler-phone.webp',
+    image: {
+      src: '/img/art/kh2-progress-flag-compiler.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of the inside of a clock tower at sunset: large brass gears beside the back of a glowing glass clock face, and an open notebook with pencil sketches of gears on a wooden beam.',
+    },
+  },
+  {
+    cmd: 'days',
+    aliases: ['khdays', 'days-iphone', 'khdays-port'],
+    slug: 'days-iphone',
+    group: 'mods',
+    name: '358/2 Days on iPhone',
+    kind: 'Kingdom Hearts 358/2 Days on iPhone (work in progress)',
+    kindPhone: 'Days port for iPhone, in progress',
+    boot: 'Work in progress',
+    blurb:
+      'Work in progress: an iPhone and iPad build of the native port of Kingdom Hearts 358/2 Days, where the game is the decompilation’s C compiled natively. The branch adds SDL for iOS, the two DS screens stacked or side by side, touch on the bottom screen, on-screen controls when no controller is connected, and MFi, Switch Pro and DualSense controllers. It reaches the title screen on Linux, and the iPhone build is being tested. The repository has no ROM and no game assets: you need your own European copy of the game.',
+    url: 'https://github.com/dexedrne/khdays-port/tree/ios',
+    frame: false,
+    links: [
+      { label: 'iOS branch on GitHub', href: 'https://github.com/dexedrne/khdays-port/tree/ios' },
+      { label: 'Build steps', href: 'https://github.com/dexedrne/khdays-port/blob/ios/tools/ios/MAC-STEPS.md' },
+    ],
+    thumb: '/img/thumb/days-iphone.webp',
+    accent: '#ffb85c',
+    phoneImage: '/img/days-iphone-phone.webp',
+    image: {
+      src: '/img/art/days-iphone.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of a smartphone with a blank, softly glowing screen and a game controller on a stone ledge at sunset, with a town and its clock tower in the distance.',
     },
   },
 ];

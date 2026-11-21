@@ -9,13 +9,13 @@ const txra = projects.find(p => p.cmd === 'txra');
 const html = renderShell({ site, groups, projects, crew, contact, duo });
 
 test('Code is its own group and tab, after Sites, with TXRA laid out like a site', () => {
-  assert.deepEqual(groups.map(g => g.id), ['games', 'sites', 'code']);
+  assert.deepEqual(groups.map(g => g.id), ['games', 'sites', 'code', 'mods']);
   assert.equal(txra.group, 'code');
   assert.deepEqual(txra.aliases, ['decomp', 'tokyo']);
   assert.equal(txra.frame, false);
   assert.equal(txra.links[0].href, txra.url);
   for (const src of [txra.image.src, txra.thumb, txra.phoneImage]) assert.ok(existsSync(`public${src}`), src);
-  assert.deepEqual([...html.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['games', 'crew', 'sites', 'code', 'contact']);
+  assert.deepEqual([...html.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['games', 'crew', 'sites', 'code', 'mods', 'contact']);
   const panel = html.match(/<section class="panel panel--code"[^]*?<\/section>/)?.[0];
   assert.ok(panel);
   assert.match(panel, /<article class="item item--site" id="txra"/);

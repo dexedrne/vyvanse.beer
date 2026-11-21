@@ -50,6 +50,27 @@ first battle side by side at an exact 3x (1600 × 840), the battle alone for the
 (800 × 760), and the tunnel at 2x for the 480 × 320 cartridge label. Nearest-neighbour on whole pixels
 over a dark warm background, lossless WebP. Only the screenshots left the build machine; no ROM data.
 
+The KH mods' card art is paintings only: still lifes of real objects on a ledge or in an empty place (ice
+cream bars, a folded coat, a seashell, clock gears, a phone and a controller), in soft dusk light. None
+is a game image, and none carries a game's logo or characters. `scripts/khmods-art.py` cuts each card's
+three pictures from one painting: key art at 1600 × 840, the phone backdrop at 800 × 760 and the
+cartridge label at 480 × 320, placed so the cartridge's centred 4:3 crop holds the subject. Each is one
+cover crop and one LANCZOS resize, saved as lossy WebP (method 6; key art at quality 88, stepping down
+only if a file would pass 200 KB; phone 84; label 86). Nothing is drawn onto a picture. The Roxas May
+Cry and Xion Always Cries paintings carry their own painted title lettering, and are 1200 × 675, so
+their key art is enlarged by a third; their labels are cut from below the lettering, so every label is
+textless. Run it with the folder of paintings: `python3 -I scripts/khmods-art.py <paintings folder>`.
+
+| Card | Painting |
+| --- | --- |
+| Roxas May Cry | two ice cream bars on a ledge over a hillside town at sunset |
+| Xion Always Cries | a folded hooded coat and a seashell on a ledge under a full moon |
+| NMC Fixed | a folded coat on a rain-soaked rooftop ledge, a pale city at night |
+| Nobody May Cry: Recompiled | a misty cavern of pillars, crystals and a stair up into light |
+| kh2fm-save-converter | an empty beach at sunset, a seashell and two bare sticks |
+| KH2 Progress Flag Compiler | brass gears and a clock face inside a clock tower, an open notebook |
+| 358/2 Days on iPhone | a phone and a controller on a ledge at sunset, a clock tower far off |
+
 After `npm run build`, check archive exclusion with:
 
 ```sh

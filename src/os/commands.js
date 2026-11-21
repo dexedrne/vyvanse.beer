@@ -151,7 +151,7 @@ export function createCommands({ site, groups, projects, crew, contact, term, sh
     },
     ls: {
       usage: 'ls [section]',
-      desc: 'list games, crew, assets, sites or code',
+      desc: 'list games, crew, assets, sites, code or mods',
       args: () => sections,
       run(args) {
         const want = args[0] ? norm(args[0]).replace(/\/$/, '') : null;
@@ -285,7 +285,7 @@ export function createCommands({ site, groups, projects, crew, contact, term, sh
     },
     cd: {
       usage: 'cd <section>',
-      desc: 'go to games, crew, assets, sites, code or contact',
+      desc: 'go to games, crew, assets, sites, code, mods or contact',
       args: () => places,
       run(args) {
         const to = args[0] ? norm(args[0]).replace(/\/$/, '') : '~';
