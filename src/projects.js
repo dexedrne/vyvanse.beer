@@ -747,11 +747,11 @@ export const projects = [
     slug: 'roxas-may-cry',
     group: 'mods',
     name: 'Roxas May Cry',
-    kind: 'Kingdom Hearts II as Roxas, to the end: builder 1.2.3 (PC)',
-    kindPhone: 'KH2 Final Mix as Roxas, to the end',
-    boot: 'Builder, v1.2.3', // phones: the short line on its monitor and caption (the long one widens the monitor)
+    kind: 'Kingdom Hearts II as Roxas, Xion or Axel, to the end: 1.2.9 (PC)',
+    kindPhone: 'KH2 Final Mix as Roxas, Xion or Axel',
+    boot: 'Roxas May Cry 1.2.9', // phones: the short line on its monitor and caption (the long one widens the monitor)
     blurb:
-      'Nobody May Cry’s Roxas campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the final battles’ PS2 resistance and one-HP rules restored. In version 1.2.3 the three Holo-Missions on the computer in Merlin’s House work from start to finish. It also fixes the Land of Dragons Summit, Zexion, the menus, the Xion pause screen, the HUD and save points. The standard build has four difficulties: Beginner, Standard, Critical and Less Than Nothing. The optional HD Xion pack adds two more modes, Xion Knows Best and Xion Always Cries, and switching between Roxas and Xion. An in-game settings menu has cheats. It is for PC (Steam KH 1.5+2.5) and installs with the OpenKH mods manager. The repository is a builder: it makes the mod from the copy of the game you own, so no game files are passed around.',
+      'Roxas’s campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the final battles’ PS2 resistance and one-HP rules restored. Play as Roxas, Xion or Axel, switched at save points or in the cheats menu; three title screens, Roxas May Cry, Xion Knows Best and Axel Won’t Cry; Critical and Less Than Nothing; an in-game settings menu with cheats. Version 1.2.9 for PC (Steam KH 1.5+2.5), installed with the OpenKH mods manager: get it and the install steps on the GitHub page. Title art and logos by dexedrne; Days keyblade models by Jun (Catmaster0116).',
     url: 'https://github.com/dexedrne/roxas-may-cry',
     // github.com refuses framing
     frame: false,

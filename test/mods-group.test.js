@@ -47,9 +47,9 @@ test('the seven mods, in order, each with a repository page as its main link', (
     ['flags', 'kh2-progress-flag-compiler', 'https://github.com/dexedrne/KH2-Progress-Flag-Compiler'],
     ['days', 'days-iphone', 'https://github.com/dexedrne/khdays-port/tree/ios'],
   ]);
-  assert.match(rmc.kind + rmc.blurb, /1\.2\.3/);
-  assert.match(rmc.blurb, /four difficulties: Beginner, Standard, Critical and Less Than Nothing/);
-  assert.match(rmc.blurb, /optional HD Xion pack adds two more modes, Xion Knows Best and Xion Always Cries/);
+  assert.match(rmc.kind + rmc.blurb, /1\.2\.9/);
+  assert.match(rmc.blurb, /Critical and Less Than Nothing/);
+  assert.match(rmc.blurb, /Play as Roxas, Xion or Axel/);
   assert.match(projects.find(p => p.cmd === 'xion').kind, /optional pack/);
   assert.deepEqual(mods.map(p => shortUrl(p.url)).slice(-2), ['github.com/dexedrne/KH2-Progress-Flag-Compiler', 'github.com/dexedrne/khdays-port']);
   assert.match(rmc.blurb, /OpenKH mods manager/);
