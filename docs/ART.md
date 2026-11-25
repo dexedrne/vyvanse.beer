@@ -57,16 +57,15 @@ three pictures from one painting: key art at 1600 × 840, the phone backdrop at 
 cartridge label at 480 × 320, placed so the cartridge's centred 4:3 crop holds the subject. Each is one
 cover crop and one LANCZOS resize, saved as lossy WebP (method 6; key art at quality 88, stepping down
 only if a file would pass 200 KB; phone 84; label 86). Nothing is drawn onto a picture. The Roxas May
-Cry and Xion Always Cries paintings carry their own painted title lettering, and are 1200 × 675, so
-their key art is enlarged by a third; their labels are cut from below the lettering, so every label is
+Cry painting, and the Xion painting the script still cuts (its card is gone), carry their own title
+lettering, and are 1200 × 675, so their key art is enlarged by a third; their labels are cut from below the lettering, so every label is
 textless. Run it with the folder of paintings: `python3 -I scripts/khmods-art.py <paintings folder>`.
 
 | Card | Painting |
 | --- | --- |
 | Roxas May Cry | two ice cream bars on a ledge over a hillside town at sunset |
-| Xion Always Cries | a folded hooded coat and a seashell on a ledge under a full moon |
 | NMC Fixed | a folded coat on a rain-soaked rooftop ledge, a pale city at night |
-| Nobody May Cry: Recompiled | a misty cavern of pillars, crystals and a stair up into light |
+| KH2 iOS Port (mod friendly) | a misty cavern of pillars, crystals and a stair up into light |
 | kh2fm-save-converter | an empty beach at sunset, a seashell and two bare sticks |
 | KH2 Progress Flag Compiler | brass gears and a clock face inside a clock tower, an open notebook |
 | 358/2 Days on iPhone | a phone and a controller on a ledge at sunset, a clock tower far off |
