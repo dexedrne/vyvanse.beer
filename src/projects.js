@@ -61,7 +61,7 @@ export const groups = [
   { id: 'games', title: 'Games', line: 'Games I make. Free, in the browser, keyboard or controller.' },
   { id: 'sites', title: 'Sites I built', line: 'Websites I made: my own Solscape, and sites for other people’s projects.' },
   { id: 'code', title: 'Code', line: 'Reverse engineering and tools.' },
-  { id: 'mods', title: 'Kingdom Hearts mods', line: 'Free Kingdom Hearts mods and tools. No game files are hosted: each one works from your own copy of the game.' },
+  { id: 'mods', title: 'Kingdom Hearts mods', line: 'Free Kingdom Hearts mods and tools. Roxas May Cry is a ready-to-install zip; the other mods and tools work from your own copy of the game.' },
 ];
 
 const MAIN_CAST = ['4764', '652', '3704', '3710'];
@@ -740,7 +740,7 @@ export const projects = [
       alt: 'Two screens from the native PC build of Tokyo Xtreme Racer Advance: the title screen, with the green Xtreme Racer logo over two cars, and the start of a battle on a night highway, a purple car behind the rival White Shark.',
     },
   },
-  // KH mods: every link is a page on GitHub, never a file. Card art is cut from the paintings (scripts/khmods-art.py).
+  // KH mods: every link is a page on GitHub, never a file, except Roxas May Cry's own release zip. Card art is cut from the paintings (scripts/khmods-art.py).
   {
     cmd: 'rmc',
     aliases: ['roxas', 'roxas-may-cry', 'roxasmaycry'],
@@ -751,13 +751,13 @@ export const projects = [
     kindPhone: 'KH2 Final Mix as Roxas, Xion or Axel',
     boot: 'Roxas May Cry 1.2.9', // phones: the short line on its monitor and caption (the long one widens the monitor)
     blurb:
-      'Roxas’s campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the final battles’ PS2 resistance and one-HP rules restored. Play as Roxas, Xion or Axel, switched at save points or in the cheats menu; three title screens, Roxas May Cry, Xion Knows Best and Axel Won’t Cry; Critical and Less Than Nothing; an in-game settings menu with cheats. Version 1.2.9 for PC (Steam KH 1.5+2.5), installed with the OpenKH mods manager: get it and the install steps on the GitHub page. Title art and logos by dexedrne; Days keyblade models by Jun (Catmaster0116).',
-    url: 'https://github.com/dexedrne/roxas-may-cry',
-    // github.com refuses framing
+      'Roxas’s campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the final battles’ PS2 resistance and one-HP rules restored. Play as Roxas, Xion or Axel, switched at save points or in the cheats menu; three title screens, Roxas May Cry, Xion Knows Best and Axel Won’t Cry; Critical and Less Than Nothing; an in-game settings menu with cheats. Version 1.2.9 for PC is a ready-to-install 856 MB zip: import it as a local ZIP in the OpenKH mods manager, select KH2 PC, enable Roxas May Cry, then build and launch with Panacea. It needs the Steam KH 1.5+2.5 collection. Title art and logos by dexedrne; Days keyblade models by Jun (Catmaster0116).',
+    url: 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.2.9.zip',
+    // a file download, and github.com refuses framing: never inside the page
     frame: false,
     links: [
-      { label: 'Builder on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry' },
-      { label: 'Build and install', href: 'https://github.com/dexedrne/roxas-may-cry#build-and-install' },
+      { label: 'Download 1.2.9 (856 MB)', href: 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.2.9.zip' },
+      { label: 'Install steps on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry#download' },
       { label: 'OpenKH on GitHub', href: 'https://github.com/OpenKH/OpenKh' },
     ],
     thumb: '/img/thumb/roxas-may-cry.webp',
@@ -768,33 +768,6 @@ export const projects = [
       width: 1600,
       height: 840,
       alt: 'A painting of two pale blue ice cream bars on a napkin on a stone ledge, over a hillside town of terracotta roofs at sunset, with the title Roxas May Cry lettered across the purple sky.',
-    },
-  },
-  {
-    cmd: 'xion',
-    aliases: ['xac', 'xion-always-cries', 'xionalwayscries'],
-    slug: 'xion-always-cries',
-    group: 'mods',
-    name: 'Xion Always Cries',
-    kind: 'Playable Xion, an optional pack for Roxas May Cry (PC)',
-    kindPhone: 'Playable Xion, for Roxas May Cry',
-    boot: 'Optional Xion pack',
-    blurb:
-      'The Xion side of Roxas May Cry: an optional pack made with that mod’s builder. The HD Xion pack adds Xion as a playable character in two looks, hooded or not, switching between Roxas and Xion, and two modes: Xion Knows Best and Xion Always Cries. Both looks use the HUD, shop faces and voice banks from your own Kingdom Hearts II and Nobody May Cry files. It is made on your PC from your own copy of Kingdom Hearts III: export her model with UE Viewer, convert it with Blender, then run the builder again with the looks.',
-    url: 'https://github.com/dexedrne/roxas-may-cry#optional-hd-xion',
-    frame: false,
-    links: [
-      { label: 'HD Xion steps on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry#optional-hd-xion' },
-      { label: 'Roxas May Cry on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry' },
-    ],
-    thumb: '/img/thumb/xion-always-cries.webp',
-    accent: '#8fa8e6',
-    phoneImage: '/img/xion-always-cries-phone.webp',
-    image: {
-      src: '/img/art/xion-always-cries.webp',
-      width: 1600,
-      height: 840,
-      alt: 'A painting of a folded black hooded coat and a small seashell on a stone ledge, with a grey-blue city skyline and a pale full moon behind, and the title Xion Always Cries lettered across the sky.',
     },
   },
   {
@@ -829,7 +802,7 @@ export const projects = [
     aliases: ['nmc-recomp', 'recompiled', 'khnmc'],
     slug: 'nmc-recomp',
     group: 'mods',
-    name: 'Nobody May Cry: Recompiled',
+    name: 'KH2 iOS Port (mod friendly)',
     kind: 'KH2 and Nobody May Cry, recompiled: iPhone, macOS, Linux',
     kindPhone: 'KH2 and Nobody May Cry, recompiled',
     boot: 'iPhone, macOS, Linux',

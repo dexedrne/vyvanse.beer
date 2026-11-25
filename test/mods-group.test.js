@@ -7,6 +7,7 @@ import { launchUrl } from '../src/ask/actions.js';
 
 const mods = projects.filter(p => p.group === 'mods');
 const rmc = projects.find(p => p.cmd === 'rmc');
+const RMC_ZIP = 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.2.9.zip';
 const html = renderShell({ site, groups, projects, crew, contact, duo });
 const panel = html.match(/<section class="panel panel--mods"[^]*?<\/section>/)?.[0];
 // a WebP's pixel size, from its VP8 (lossy) header
@@ -21,7 +22,7 @@ test('KH mods is its own group and tab, between Code and Contact, laid out like 
   const group = groups.find(g => g.id === 'mods');
   assert.equal(group.title, 'Kingdom Hearts mods');
   assert.match(group.line, /free/i);
-  assert.match(group.line, /no game files are hosted/i);
+  assert.match(group.line, /Roxas May Cry is a ready-to-install zip/);
   assert.match(group.line, /your own copy of the game/);
   assert.deepEqual([...html.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['games', 'crew', 'sites', 'code', 'mods', 'contact']);
   assert.match(html, /id="tab-mods"[^>]*>[^]*?KH mods/);
@@ -29,7 +30,8 @@ test('KH mods is its own group and tab, between Code and Contact, laid out like 
   assert.ok(panel);
   assert.match(panel, /<h2 class="vh">Kingdom Hearts mods<\/h2>/);
   assert.match(panel, /class="carts carts--sites carts--mods"/);
-  assert.match(panel, /no game files are hosted/);
+  assert.match(panel, /roxas may cry is a ready-to-install zip/);
+  assert.doesNotMatch(html, /no game files are hosted/i);
   assert.deepEqual([...panel.matchAll(/<article class="item item--site" id="([\w-]+)"/g)].map(m => m[1]), mods.map(p => p.slug));
   for (const other of ['sites', 'code']) {
     const section = html.match(new RegExp(`<section class="panel panel--${other}"[^]*?</section>`))[0];
@@ -37,10 +39,9 @@ test('KH mods is its own group and tab, between Code and Contact, laid out like 
   }
 });
 
-test('the seven mods, in order, each with a repository page as its main link', () => {
+test('the six mods, in order, each with its download or repository page as its main link', () => {
   assert.deepEqual(mods.map(p => [p.cmd, p.slug, p.url]), [
-    ['rmc', 'roxas-may-cry', 'https://github.com/dexedrne/roxas-may-cry'],
-    ['xion', 'xion-always-cries', 'https://github.com/dexedrne/roxas-may-cry#optional-hd-xion'],
+    ['rmc', 'roxas-may-cry', RMC_ZIP],
     ['nmc', 'nmc-fixed', 'https://github.com/dexedrne/NMC-Fixed'],
     ['recomp', 'nmc-recomp', 'https://github.com/dexedrne/nmc-recomp'],
     ['kh2save', 'kh2fm-save-converter', 'https://github.com/dexedrne/kh2fm-save-converter'],
@@ -50,7 +51,21 @@ test('the seven mods, in order, each with a repository page as its main link', (
   assert.match(rmc.kind + rmc.blurb, /1\.2\.9/);
   assert.match(rmc.blurb, /Critical and Less Than Nothing/);
   assert.match(rmc.blurb, /Play as Roxas, Xion or Axel/);
-  assert.match(projects.find(p => p.cmd === 'xion').kind, /optional pack/);
+  assert.ok(!projects.some(p => p.cmd === 'xion' || p.slug === 'xion-always-cries'), 'no separate Xion card');
+  assert.deepEqual(rmc.links, [
+    { label: 'Download 1.2.9 (856 MB)', href: RMC_ZIP },
+    { label: 'Install steps on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry#download' },
+    { label: 'OpenKH on GitHub', href: 'https://github.com/OpenKH/OpenKh' },
+  ]);
+  assert.match(rmc.blurb, /import it as a local ZIP in the OpenKH mods manager, select KH2 PC, enable Roxas May Cry, then build and launch with Panacea/);
+  assert.match(rmc.blurb, /Steam KH 1\.5\+2\.5 collection/);
+  assert.match(rmc.blurb, /Title art and logos by dexedrne; Days keyblade models by Jun \(Catmaster0116\)/);
+  assert.match(rmc.blurb, /Roxas May Cry, Xion Knows Best and Axel Won’t Cry/);
+  for (const key of ['name', 'kind', 'kindPhone', 'boot', 'blurb']) {
+    assert.doesNotMatch(rmc[key], /Nobody May Cry|Xion Always Cries/, key);
+    assert.doesNotMatch(rmc[key], /\b(drew|draws|drawn|painted|paints)\b/i, key);
+  }
+  assert.equal(projects.find(p => p.cmd === 'recomp').name, 'KH2 iOS Port (mod friendly)');
   assert.deepEqual(mods.map(p => shortUrl(p.url)).slice(-2), ['github.com/dexedrne/KH2-Progress-Flag-Compiler', 'github.com/dexedrne/khdays-port']);
   assert.match(rmc.blurb, /OpenKH mods manager/);
   assert.match(projects.find(p => p.cmd === 'days').kind, /work in progress/);
@@ -64,19 +79,41 @@ test('the seven mods, in order, each with a repository page as its main link', (
   }
 });
 
-test('a mod links pages on GitHub only: never a file, an archive or a release download', () => {
+test('a mod links pages on GitHub only: never a file, an archive or a release download, except Roxas May Cry’s one zip', () => {
   for (const p of mods) {
     for (const href of [p.url, ...p.links.map(l => l.href)]) {
+      if (p === rmc && href === RMC_ZIP) continue;
       const u = new URL(href);
       assert.equal(u.protocol + u.host, 'https:github.com', href);
       assert.doesNotMatch(u.pathname, /\.(zip|7z|rar|iso|exe|ipa|dll|bin|png|pkg|hed|nds|tar|gz)$/i, href);
       assert.doesNotMatch(u.pathname, /\/(releases\/download|archive|raw|zipball|tarball)\//, href);
     }
   }
+  // the one exception: Roxas May Cry's release zip, on its own host, used by that card only
+  const zip = new URL(RMC_ZIP);
+  assert.equal(zip.protocol + zip.host, 'https:rmc-download.dexedrne.workers.dev');
+  assert.equal(rmc.url, RMC_ZIP);
+  assert.equal(rmc.links[0].href, RMC_ZIP);
+  for (const p of mods) if (p !== rmc) assert.ok(![p.url, ...p.links.map(l => l.href)].some(h => new URL(h).host === zip.host), p.cmd);
   const hrefs = [...panel.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
   assert.ok(hrefs.length >= mods.length);
-  for (const href of hrefs) assert.match(href, /^(https:\/\/github\.com\/[\w.-]+\/[\w.-]+([/#][\w./#-]*)?|#[\w-]+)$/, href);
-  assert.doesNotMatch(panel, /\bdownload\b/);
+  for (const href of hrefs) {
+    if (href === RMC_ZIP) continue;
+    assert.match(href, /^(https:\/\/github\.com\/[\w.-]+\/[\w.-]+([/#][\w./#-]*)?|#[\w-]+)$/, href);
+  }
+  assert.ok(hrefs.includes(RMC_ZIP));
+  // the word "download" only inside the Roxas May Cry card
+  const cardOf = slug => panel.match(new RegExp(`<article class="item item--site" id="${slug}"[^]*?</article>`))?.[0];
+  assert.match(cardOf(rmc.slug), /\bDownload\b/);
+  let rest = panel;
+  for (const p of mods) {
+    const card = cardOf(p.slug);
+    assert.ok(card, p.slug);
+    if (p !== rmc) assert.doesNotMatch(card, /\bdownload\b/i, p.cmd);
+    rest = rest.replace(card, '');
+  }
+  assert.doesNotMatch(rest, /\bdownload\b/i);
+  for (const p of mods) if (p !== rmc) for (const key of ['kind', 'kindPhone', 'boot', 'blurb']) assert.doesNotMatch(p[key], /\bdownload\b/i, `${p.cmd} ${key}`);
 });
 
 test('mod names in the terminal are unique and collide with nothing', () => {
@@ -138,7 +175,8 @@ test('the terminal lists, describes, opens and goes to KH mods', () => {
     shell: { reveal: slug => shell.push(`reveal ${slug}`), go: tab => shell.push(`go ${tab}`), canPlay: () => true, play: () => shell.push('play') }, close() {} });
   const text = () => output.map(el => el.textContent).join(' ');
   commands.run('ls mods');
-  assert.match(text(), /mods\/[^]*rmc[^]*Roxas May Cry[^]*xion[^]*nmc[^]*recomp[^]*kh2save[^]*flags[^]*days[^]*358\/2 Days on iPhone/);
+  assert.match(text(), /mods\/[^]*rmc[^]*Roxas May Cry[^]*nmc[^]*recomp[^]*KH2 iOS Port \(mod friendly\)[^]*kh2save[^]*flags[^]*days[^]*358\/2 Days on iPhone/);
+  assert.doesNotMatch(text(), /Xion Always Cries|Nobody May Cry: Recompiled/);
   assert.doesNotMatch(text(), /txra/);
   for (const p of mods) {
     output.length = 0;
@@ -154,7 +192,7 @@ test('the terminal lists, describes, opens and goes to KH mods', () => {
   }
   output.length = 0;
   commands.run('info roxas may cry');
-  assert.match(text(), /Roxas May Cry[^]*builder on github/);
+  assert.match(text(), /Roxas May Cry[^]*download 1\.2\.9 \(856 mb\)[^]*install steps on github/);
   assert.ok(!shell.includes('play'));
   shell.length = 0;
   commands.run('cd mods');

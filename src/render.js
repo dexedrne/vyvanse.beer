@@ -267,7 +267,7 @@ export function renderShell({ site, groups, projects, crew, contact, duo }) {
   const sites = projects.filter((p) => p.group === 'sites');
   // Code (reverse engineering, tools): the same monitor, words and grey cartridges as Sites
   const code = projects.filter((p) => p.group === 'code');
-  // KH mods: laid out the same way again; every link on them is a page on GitHub
+  // KH mods: laid out the same way again; every link on them is a page on GitHub, except Roxas May Cry's release zip
   const mods = projects.filter((p) => p.group === 'mods');
   const g = Object.fromEntries(groups.map((x) => [x.id, x]));
   const [host, ...tld] = site.name.split('.');
@@ -353,7 +353,7 @@ export function renderShell({ site, groups, projects, crew, contact, duo }) {
       'mods',
       g.mods.title,
       `<div class="items">${mods.map(siteItem).join('\n')}</div>
-    ${row(`KH mods<span class="cap-long">: free, and no game files are hosted. each works from your own copy of the game</span>`, mods.map((p, i) => cart(p, i)).join(''), 'carts--sites carts--mods')}`,
+    ${row(`KH mods<span class="cap-long">: free. roxas may cry is a ready-to-install zip; the others work from your own copy of the game</span>`, mods.map((p, i) => cart(p, i)).join(''), 'carts--sites carts--mods')}`,
     )}
     ${panel(
       'contact',
