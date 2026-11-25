@@ -19,9 +19,9 @@ test('Games and Contact keep #4764 and #85 on the puddle; the new pair are on th
   assert.deepEqual(duo, ['4764', '85']);
 });
 
-test('the ten Crew members: SHITBOX has the eight earlier drivers plus #2214, and all game casts exclude #268', () => {
+test('the eleven Crew members: SHITBOX has the eight earlier drivers plus #2214, and all game casts exclude #268', () => {
   const nums = crew.members.map(m => m.num).sort();
-  assert.deepEqual(nums, ['2214', '2564', '268', '3704', '3710', '4764', '555', '652', '723', '85']);
+  assert.deepEqual(nums, ['2214', '2564', '268', '3704', '3710', '4764', '555', '652', '723', '85', '96']);
   assert.deepEqual([...projects.find(p => p.cmd === 'shitbox').cast].sort(), ['2214', '2564', '3704', '3710', '4764', '555', '652', '723', '85']);
   for (const p of projects.filter(p => p.group === 'games')) {
     assert.ok(Array.isArray(p.cast), p.cmd);
@@ -69,7 +69,7 @@ test('#268 has a full Crew card beside #85 without advertising a game', () => {
   assert.ok(card?.includes('not in a game yet'));
   assert.ok(!card.includes('data-goto='));
   const tiles = [...html.matchAll(/<button class="tile"[^]*?aria-controls="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(tiles.length, 12);
+  assert.equal(tiles.length, 13);
   assert.deepEqual(tiles.slice(-5), ['retardio-268', 'retardio-2214', 'retardio-555', 'chak', 'ophelia']);
 });
 
@@ -139,16 +139,16 @@ test('Chak replaces the legacy NPC card with his model download and current game
 test('every Crew card offers the same ten-character zip, including the Retardios', () => {
   const html = renderShell({ site, groups, projects, crew, contact, duo });
   const cards = [...html.matchAll(/<article class="item item--crew"[^]*?<\/article>/g)].map(m => m[0]);
-  assert.equal(cards.length, 12);
+  assert.equal(cards.length, 13);
   assert.ok(crew.downloadAll.href.endsWith('/crew-3d-all-ten.zip'));
   assert.equal(crew.downloadAll.label, 'all ten, one .zip');
   assert.ok(!html.includes('original four'));
-  for (const card of cards.slice(0, 10)) {
+  for (const card of cards.slice(0, 11)) {
     assert.ok(card.includes(`href="${crew.downloadAll.href}" download`));
     assert.ok(card.includes(`class="more-link"`));
     assert.ok(card.includes(`${crew.downloadAll.label} (${crew.downloadAll.size})`));
   }
-  for (const card of cards.slice(10)) assert.ok(!card.includes(crew.downloadAll.href));
+  for (const card of cards.slice(11)) assert.ok(!card.includes(crew.downloadAll.href));
 });
 
 

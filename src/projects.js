@@ -1178,6 +1178,20 @@ export const crew = {
       },
     },
     {
+      num: '96',
+      slug: 'radbro-96',
+      kind: 'Radbro',
+      face: '/img/faces/radbro-96.webp', // 200x200 crop for the character-select tile
+      model: '/models/radbro96-hero.glb',
+      name: 'Radbro #96',
+      line: 'Chestnut hair, a BLVCK CEILING trucker cap and the Nobody picture tee.',
+      download: { href: 'https://github.com/dexedrne/vyvanse.beer/releases/download/radbros-3d/radbro96-3d-model.zip', label: '3D model .zip', size: '9 MB' },
+      image: {
+        src: '/img/radbros/radbro-96.webp', width: 307, height: 500,
+        alt: 'Radbro #96 in 3D: chestnut hair under a black BLVCK CEILING trucker cap, olive-brown eyes, a black Nobody picture tee, blue jeans and white sneakers, waving hello.',
+      },
+    },
+    {
       num: '2564',
       slug: 'radbro-2564',
       kind: 'Radbro',
