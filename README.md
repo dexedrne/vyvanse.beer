@@ -58,9 +58,10 @@ Add an entry to `projects` in `src/projects.js`. `group: 'games'` gets a cartrid
 its key art fills the screen (`image`, 1600×900 webp in `public/img/art/`); `group: 'sites'` gets
 a grey cartridge on Sites and its 800×420 screenshot in the preview monitor; `group: 'code'`
 (reverse engineering and tools, such as TXRA) is laid out the same way on Code, and `group: 'mods'`
-(the Kingdom Hearts mods and tools) the same way again on KH mods. A mod is free and hosts no game files: each
-one works from your own copy of the game, so its `url` and every one of its `links` is a page on
-GitHub, never a file, and its pictures are cut from paintings, not from the game
+(the Kingdom Hearts mods and tools) the same way again on KH mods. Mods are free. Roxas May Cry is a
+ready-to-install zip, so its `url` and first link are that one download on rmc-download.dexedrne.workers.dev;
+every other mod works from your own copy of the game, so its `url` and every one of its `links` is a page on
+GitHub, never a file. Mod pictures are cut from paintings, not from the game
 (`scripts/khmods-art.py`, [docs/ART.md](docs/ART.md)). All want a
 textless cartridge label in `public/img/thumb/`, composed for a centred 4:3 cover crop, a `shell` colour for the plastic and an
 `accent` for the glow. A game's `cast` lists who you can play as (by crew `num`); Crew reads it
