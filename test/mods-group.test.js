@@ -9,7 +9,8 @@ const mods = projects.filter(p => p.group === 'mods');
 const rmc = projects.find(p => p.cmd === 'rmc');
 const RMC_ZIP = 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.3.0.zip';
 const fmc = projects.find(p => p.cmd === 'fmc');
-const FMC_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip';
+const FMC_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-arena-pack.zip';
+const FMC_SOURCE_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip';
 const html = renderShell({ site, groups, projects, crew, contact, duo });
 const panel = html.match(/<section class="panel panel--mods"[^]*?<\/section>/)?.[0];
 // a WebP's pixel size, from its VP8 (lossy) header
@@ -82,11 +83,11 @@ test('the KH mods have their download or repository page as their main link', ()
   }
 });
 
-test('mod cards use GitHub pages and their two named release archives', () => {
+test('mod cards use GitHub pages and their named release archives', () => {
   for (const p of mods) {
     for (const href of [p.url, ...p.links.map(l => l.href)]) {
       if (p === rmc && href === RMC_ZIP) continue;
-      if (p === fmc && href === FMC_ZIP) continue;
+      if (p === fmc && [FMC_ZIP, FMC_SOURCE_ZIP].includes(href)) continue;
       const u = new URL(href);
       assert.equal(u.protocol + u.host, 'https:github.com', href);
       assert.doesNotMatch(u.pathname, /\.(zip|7z|rar|iso|exe|ipa|dll|bin|png|pkg|hed|nds|tar|gz)$/i, href);
@@ -102,15 +103,20 @@ test('mod cards use GitHub pages and their two named release archives', () => {
   const hrefs = [...panel.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
   assert.ok(hrefs.length >= mods.length);
   for (const href of hrefs) {
-    if (href === RMC_ZIP || href === FMC_ZIP) continue;
+    if ([RMC_ZIP, FMC_ZIP, FMC_SOURCE_ZIP].includes(href)) continue;
     assert.match(href, /^(https:\/\/github\.com\/[\w.-]+\/[\w.-]+([/#][\w./#-]*)?|#[\w-]+)$/, href);
   }
   assert.ok(hrefs.includes(RMC_ZIP));
   assert.ok(hrefs.includes(FMC_ZIP));
-  assert.ok(existsSync(`public${new URL(FMC_ZIP).pathname}`));
-  assert.match(fmc.blurb, /ready-to-install build is still in development/);
+  assert.ok(hrefs.includes(FMC_SOURCE_ZIP));
+  assert.ok(existsSync(`public${new URL(FMC_SOURCE_ZIP).pathname}`));
+  assert.ok(JSON.parse(readFileSync('vercel.json', 'utf8')).redirects.some(redirect =>
+    redirect.source === new URL(FMC_ZIP).pathname &&
+    redirect.destination === `https://${zip.host}/${redirect.source.split("/").at(-1)}`));
+  assert.match(fmc.blurb, /matching Friends May Cry native build/);
   const cardOf = slug => panel.match(new RegExp(`<article class="item item--site" id="${slug}"[^]*?</article>`))?.[0];
   assert.match(cardOf(rmc.slug), /\bDownload\b/);
+  assert.match(cardOf(fmc.slug), /Download Arena Pack 0\.1\.0/);
   assert.match(cardOf(fmc.slug), /Download source ZIP/);
   let rest = panel;
   for (const p of mods) {

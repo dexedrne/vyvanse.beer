@@ -4,6 +4,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": { "api/ask.js": { "maxDuration": 15 } },
+  "redirects": [
+    {
+      "source": "/downloads/friends-may-cry-v0.1.0-arena-pack.zip",
+      "destination": "https://rmc-download.dexedrne.workers.dev/friends-may-cry-v0.1.0-arena-pack.zip",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/run-escape/(.*)",
