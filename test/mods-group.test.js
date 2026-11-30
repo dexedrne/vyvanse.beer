@@ -9,7 +9,7 @@ const mods = projects.filter(p => p.group === 'mods');
 const rmc = projects.find(p => p.cmd === 'rmc');
 const RMC_ZIP = 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.3.0.zip';
 const fmc = projects.find(p => p.cmd === 'fmc');
-const FMC_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-openkh.zip';
+const FMC_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.1-openkh.zip';
 const FMC_NATIVE_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-arena-pack.zip';
 const FMC_SOURCE_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip';
 const html = renderShell({ site, groups, projects, crew, contact, duo });
@@ -121,7 +121,7 @@ test('mod cards use GitHub pages and their named release archives', () => {
   assert.match(fmc.blurb, /OpenKH preview for Steam KH2 Final Mix/);
   const cardOf = slug => panel.match(new RegExp(`<article class="item item--site" id="${slug}"[^]*?</article>`))?.[0];
   assert.match(cardOf(rmc.slug), /\bDownload\b/);
-  assert.match(cardOf(fmc.slug), /Download OpenKH ZIP/);
+  assert.match(cardOf(fmc.slug), /Download OpenKH 0\.1\.1/);
   assert.match(cardOf(fmc.slug), /Download source ZIP/);
   let rest = panel;
   for (const p of mods) {
