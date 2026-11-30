@@ -7,7 +7,7 @@ import { launchUrl } from '../src/ask/actions.js';
 
 const mods = projects.filter(p => p.group === 'mods');
 const rmc = projects.find(p => p.cmd === 'rmc');
-const RMC_ZIP = 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.2.9.zip';
+const RMC_ZIP = 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.3.0.zip';
 const fmc = projects.find(p => p.cmd === 'fmc');
 const FMC_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip';
 const html = renderShell({ site, groups, projects, crew, contact, duo });
@@ -51,26 +51,26 @@ test('the KH mods have their download or repository page as their main link', ()
     ['flags', 'kh2-progress-flag-compiler', 'https://github.com/dexedrne/KH2-Progress-Flag-Compiler'],
     ['days', 'days-iphone', 'https://github.com/dexedrne/khdays-port/tree/ios'],
   ]);
-  assert.match(rmc.kind + rmc.blurb, /1\.2\.9/);
+  assert.match(rmc.kind + rmc.blurb, /1\.3\.0/);
   assert.match(rmc.blurb, /Critical and Less Than Nothing/);
-  assert.match(rmc.blurb, /Play as Roxas, Xion or Axel/);
+  assert.match(rmc.blurb, /as Roxas or unhooded KH3 Xion/);
   assert.ok(!projects.some(p => p.cmd === 'xion' || p.slug === 'xion-always-cries'), 'no separate Xion card');
   assert.deepEqual(rmc.links, [
-    { label: 'Download 1.2.9 (856 MB)', href: RMC_ZIP },
+    { label: 'Download 1.3.0 (544 MiB)', href: RMC_ZIP },
     { label: 'Install steps on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry#download' },
     { label: 'OpenKH on GitHub', href: 'https://github.com/OpenKH/OpenKh' },
   ]);
-  assert.match(rmc.blurb, /import it as a local ZIP in the OpenKH mods manager, select KH2 PC, enable Roxas May Cry, then build and launch with Panacea/);
+  assert.match(rmc.blurb, /Import the ZIP in the OpenKH Mods Manager, select KH2 PC, enable Roxas May Cry, then build and launch with Panacea/);
   assert.match(rmc.blurb, /Steam KH 1\.5\+2\.5 collection/);
-  assert.match(rmc.blurb, /Title art and logos by dexedrne; Days keyblade models by Jun \(Catmaster0116\)/);
-  assert.match(rmc.blurb, /Roxas May Cry, Xion Knows Best and Axel Won’t Cry/);
+  assert.match(rmc.blurb, /Title art and logos by dexedrne/);
+  assert.match(rmc.blurb, /Both looks use Roxas’s moveset/);
   for (const key of ['name', 'kind', 'kindPhone', 'boot', 'blurb']) {
     assert.doesNotMatch(rmc[key], /Nobody May Cry|Xion Always Cries/, key);
     assert.doesNotMatch(rmc[key], /\b(drew|draws|drawn|painted|paints)\b/i, key);
   }
   assert.equal(projects.find(p => p.cmd === 'recomp').name, 'KH2 iOS Port (mod friendly)');
   assert.deepEqual(mods.map(p => shortUrl(p.url)).slice(-2), ['github.com/dexedrne/KH2-Progress-Flag-Compiler', 'github.com/dexedrne/khdays-port']);
-  assert.match(rmc.blurb, /OpenKH mods manager/);
+  assert.match(rmc.blurb, /OpenKH Mods Manager/);
   assert.match(projects.find(p => p.cmd === 'days').kind, /work in progress/);
   assert.match(projects.find(p => p.cmd === 'recomp').kind, /iPhone, macOS, Linux/);
   for (const p of mods) {
@@ -199,7 +199,7 @@ test('the terminal lists, describes, opens and goes to KH mods', () => {
   }
   output.length = 0;
   commands.run('info roxas may cry');
-  assert.match(text(), /Roxas May Cry[^]*download 1\.2\.9 \(856 mb\)[^]*install steps on github/);
+  assert.match(text(), /Roxas May Cry[^]*download 1\.3\.0 \(544 mib\)[^]*install steps on github/);
   assert.ok(!shell.includes('play'));
   shell.length = 0;
   commands.run('cd mods');

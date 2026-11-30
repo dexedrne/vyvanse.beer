@@ -747,16 +747,16 @@ export const projects = [
     slug: 'roxas-may-cry',
     group: 'mods',
     name: 'Roxas May Cry',
-    kind: 'Kingdom Hearts II as Roxas, Xion or Axel, to the end: 1.2.9 (PC)',
-    kindPhone: 'KH2 Final Mix as Roxas, Xion or Axel',
-    boot: 'Roxas May Cry 1.2.9', // phones: the short line on its monitor and caption (the long one widens the monitor)
+    kind: 'Roxas’s KH2 campaign as Roxas or unhooded Xion · v1.3.0 (PC)',
+    kindPhone: 'Roxas’s campaign, two looks',
+    boot: 'Roxas May Cry 1.3.0', // phones: the short line on its monitor and caption (the long one widens the monitor)
     blurb:
-      'Roxas’s campaign for the Steam edition of Kingdom Hearts II Final Mix, played through The World That Never Was, the ending and the postgame, with the final battles’ PS2 resistance and one-HP rules restored. Play as Roxas, Xion or Axel, switched at save points or in the cheats menu; three title screens, Roxas May Cry, Xion Knows Best and Axel Won’t Cry; Critical and Less Than Nothing; an in-game settings menu with cheats. Version 1.2.9 for PC is a ready-to-install 856 MB zip: import it as a local ZIP in the OpenKH mods manager, select KH2 PC, enable Roxas May Cry, then build and launch with Panacea. It needs the Steam KH 1.5+2.5 collection. Title art and logos by dexedrne; Days keyblade models by Jun (Catmaster0116).',
-    url: 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.2.9.zip',
+      'Play Roxas’s campaign in the Steam edition of Kingdom Hearts II Final Mix as Roxas or unhooded KH3 Xion. Both looks use Roxas’s moveset. Switch at save points or in the cheats menu. The late game, ending, postgame, and Holo-Missions are included. Critical and Less Than Nothing are available for both looks. Import the ZIP in the OpenKH Mods Manager, select KH2 PC, enable Roxas May Cry, then build and launch with Panacea. It needs the Steam KH 1.5+2.5 collection. Title art and logos by dexedrne.',
+    url: 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.3.0.zip',
     // a file download, and github.com refuses framing: never inside the page
     frame: false,
     links: [
-      { label: 'Download 1.2.9 (856 MB)', href: 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.2.9.zip' },
+      { label: 'Download 1.3.0 (544 MiB)', href: 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.3.0.zip' },
       { label: 'Install steps on GitHub', href: 'https://github.com/dexedrne/roxas-may-cry#download' },
       { label: 'OpenKH on GitHub', href: 'https://github.com/OpenKH/OpenKh' },
     ],
