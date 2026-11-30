@@ -740,7 +740,7 @@ export const projects = [
       alt: 'Two screens from the native PC build of Tokyo Xtreme Racer Advance: the title screen, with the green Xtreme Racer logo over two cars, and the start of a battle on a night highway, a purple car behind the rival White Shark.',
     },
   },
-  // KH mods: every link is a page on GitHub, never a file, except Roxas May Cry's own release zip. Card art is cut from the paintings (scripts/khmods-art.py).
+  // KH mods link to their projects and the named release archives.
   {
     cmd: 'rmc',
     aliases: ['roxas', 'roxas-may-cry', 'roxasmaycry'],
@@ -768,6 +768,32 @@ export const projects = [
       width: 1600,
       height: 840,
       alt: 'A painting of two pale blue ice cream bars on a napkin on a stone ledge, over a hillside town of terracotta roofs at sunset, with the title Roxas May Cry lettered across the purple sky.',
+    },
+  },
+  {
+    cmd: 'fmc',
+    aliases: ['friends-may-cry', 'friendsmaycry'],
+    slug: 'friends-may-cry',
+    group: 'mods',
+    name: 'Friends May Cry',
+    kind: 'KH2 campaign and PvP Arena · source preview',
+    kindPhone: 'KH2 PvP Arena source preview',
+    boot: 'FMC source preview',
+    blurb: 'Friends Are Everything and Arena for the native KH2 Final Mix runtime. Arena has one-on-one Network Versus, combo-dummy practice, CPU matches, and a Solo Riku ladder. This ZIP contains source and build notes for a matching development workspace. A ready-to-install build is still in development.',
+    url: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip',
+    frame: false,
+    links: [
+      { label: 'Download source ZIP', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip' },
+      { label: 'Friends May Cry on GitHub', href: 'https://github.com/dexedrne/friends-may-cry' },
+    ],
+    thumb: '/img/thumb/friends-may-cry.webp',
+    accent: '#b55766',
+    phoneImage: '/img/friends-may-cry-phone.webp',
+    image: {
+      src: '/img/art/friends-may-cry.webp',
+      width: 1600,
+      height: 840,
+      alt: 'A painting of Roxas, Xion and Axel standing in shallow water beside the Friends May Cry logo.',
     },
   },
   {

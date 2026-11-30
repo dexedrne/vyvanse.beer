@@ -199,7 +199,7 @@ test('recorded Jev smoke answer routes without a live call', () => {
 });
 
 test('Ask includes asset pack criteria and payloads and reveals a card without downloading', () => {
-  assert.equal(ACTIONS.length, 182); // #96's three crew entries; the six KH mods (no cast); play:txra (Code, no cast); three new games and their crew entries, #2214's three crew entries and 13 game casts, then play:sanko (no crew cast); less the seven cast entries RadQuest (#652 only) and BROGATE (its real party) never had in the games
+  assert.equal(ACTIONS.length, 183); // Includes the Friends May Cry project action.
   assert.equal(makePayload('wallpapers').state.packs.length, 6);
   const revealed = [];
   const shell = { reveal: slug => revealed.push(slug), play: () => assert.fail('pack actions must only reveal') };

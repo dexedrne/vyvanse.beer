@@ -8,6 +8,8 @@ import { launchUrl } from '../src/ask/actions.js';
 const mods = projects.filter(p => p.group === 'mods');
 const rmc = projects.find(p => p.cmd === 'rmc');
 const RMC_ZIP = 'https://rmc-download.dexedrne.workers.dev/roxasmaycry-1.2.9.zip';
+const fmc = projects.find(p => p.cmd === 'fmc');
+const FMC_ZIP = 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip';
 const html = renderShell({ site, groups, projects, crew, contact, duo });
 const panel = html.match(/<section class="panel panel--mods"[^]*?<\/section>/)?.[0];
 // a WebP's pixel size, from its VP8 (lossy) header
@@ -39,9 +41,10 @@ test('KH mods is its own group and tab, between Code and Contact, laid out like 
   }
 });
 
-test('the six mods, in order, each with its download or repository page as its main link', () => {
+test('the KH mods have their download or repository page as their main link', () => {
   assert.deepEqual(mods.map(p => [p.cmd, p.slug, p.url]), [
     ['rmc', 'roxas-may-cry', RMC_ZIP],
+    ['fmc', 'friends-may-cry', FMC_ZIP],
     ['nmc', 'nmc-fixed', 'https://github.com/dexedrne/NMC-Fixed'],
     ['recomp', 'nmc-recomp', 'https://github.com/dexedrne/nmc-recomp'],
     ['kh2save', 'kh2fm-save-converter', 'https://github.com/dexedrne/kh2fm-save-converter'],
@@ -79,17 +82,18 @@ test('the six mods, in order, each with its download or repository page as its m
   }
 });
 
-test('a mod links pages on GitHub only: never a file, an archive or a release download, except Roxas May Cry’s one zip', () => {
+test('mod cards use GitHub pages and their two named release archives', () => {
   for (const p of mods) {
     for (const href of [p.url, ...p.links.map(l => l.href)]) {
       if (p === rmc && href === RMC_ZIP) continue;
+      if (p === fmc && href === FMC_ZIP) continue;
       const u = new URL(href);
       assert.equal(u.protocol + u.host, 'https:github.com', href);
       assert.doesNotMatch(u.pathname, /\.(zip|7z|rar|iso|exe|ipa|dll|bin|png|pkg|hed|nds|tar|gz)$/i, href);
       assert.doesNotMatch(u.pathname, /\/(releases\/download|archive|raw|zipball|tarball)\//, href);
     }
   }
-  // the one exception: Roxas May Cry's release zip, on its own host, used by that card only
+  // Each archive belongs to its own card.
   const zip = new URL(RMC_ZIP);
   assert.equal(zip.protocol + zip.host, 'https:rmc-download.dexedrne.workers.dev');
   assert.equal(rmc.url, RMC_ZIP);
@@ -98,18 +102,21 @@ test('a mod links pages on GitHub only: never a file, an archive or a release do
   const hrefs = [...panel.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
   assert.ok(hrefs.length >= mods.length);
   for (const href of hrefs) {
-    if (href === RMC_ZIP) continue;
+    if (href === RMC_ZIP || href === FMC_ZIP) continue;
     assert.match(href, /^(https:\/\/github\.com\/[\w.-]+\/[\w.-]+([/#][\w./#-]*)?|#[\w-]+)$/, href);
   }
   assert.ok(hrefs.includes(RMC_ZIP));
-  // the word "download" only inside the Roxas May Cry card
+  assert.ok(hrefs.includes(FMC_ZIP));
+  assert.ok(existsSync(`public${new URL(FMC_ZIP).pathname}`));
+  assert.match(fmc.blurb, /ready-to-install build is still in development/);
   const cardOf = slug => panel.match(new RegExp(`<article class="item item--site" id="${slug}"[^]*?</article>`))?.[0];
   assert.match(cardOf(rmc.slug), /\bDownload\b/);
+  assert.match(cardOf(fmc.slug), /Download source ZIP/);
   let rest = panel;
   for (const p of mods) {
     const card = cardOf(p.slug);
     assert.ok(card, p.slug);
-    if (p !== rmc) assert.doesNotMatch(card, /\bdownload\b/i, p.cmd);
+    if (p !== rmc && p !== fmc) assert.doesNotMatch(card, /\bdownload\b/i, p.cmd);
     rest = rest.replace(card, '');
   }
   assert.doesNotMatch(rest, /\bdownload\b/i);
