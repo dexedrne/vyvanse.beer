@@ -154,7 +154,10 @@ export const projects = [
     // its site sends X-Frame-Options: DENY (and frame-ancestors 'none'), and its saves live with its own web address
     frame: false,
     tabNote: 'it keeps your saves on its own site',
-    links: [{ label: 'Play', href: 'https://sankosurvivors.quest' }],
+    links: [
+      { label: 'Play', href: 'https://sankosurvivors.quest' },
+      { label: 'Play SankoQuest (referral link)', href: 'https://sigma.sankoquest.com/?ref=@dexedrne' },
+    ],
     thumb: '/img/thumb/sanko.webp',
     shell: '#2f251b',
     accent: '#ff981f',

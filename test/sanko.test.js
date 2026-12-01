@@ -42,12 +42,14 @@ test('SankoSurvivors sits third, after SHITBOX and SALOON; SHITBOX still opens t
 
 test('Play opens sankosurvivors.quest in its own tab, where the game keeps its saves', () => {
   assert.equal(sanko.url, 'https://sankosurvivors.quest');
-  assert.deepEqual(sanko.links, [{ label: 'Play', href: sanko.url }]);
+  assert.deepEqual(sanko.links[0], { label: 'Play', href: sanko.url });
+  assert.deepEqual(sanko.links[1], { label: 'Play SankoQuest (referral link)', href: 'https://sigma.sankoquest.com/?ref=@dexedrne' });
   assert.equal(sanko.frame, false);
   assert.match(sanko.tabNote, /saves/);
   assert.ok(card);
   assert.match(card, /<a class="play" href="https:\/\/sankosurvivors\.quest" target="_blank" rel="noopener" data-act="play" data-tab>/);
   assert.match(card, /<span class="play__tab">new tab /);
+  assert.ok(card.includes('<a class="more-link" href="https://sigma.sankoquest.com/?ref=@dexedrne" target="_blank" rel="noopener">Play SankoQuest (referral link)'));
   assert.match(card, /SankoSurvivors \(opens in a new tab\)/);
   assert.match(card, /<span class="ok">\[ TAB \]<\/span>/);
   assert.ok(card.includes(`opens in a new tab: ${sanko.tabNote}`));
