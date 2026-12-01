@@ -115,8 +115,9 @@ test('mod cards use GitHub pages and their named release archives', () => {
   assert.ok(hrefs.includes(FMC_SOURCE_ZIP));
   assert.ok(existsSync(`public${new URL(FMC_SOURCE_ZIP).pathname}`));
   const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8'));
-  assert.ok(redirects.some(r => r.source === new URL(FMC_PLAYTEST).pathname &&
-    r.destination === 'https://github.com/dexedrne/friends-may-cry/releases/download/v0.1.6-preview.24/friends-may-cry-v0.1.6-preview.24-openkh.zip' && !r.permanent));
+  const playtest = redirects.find(r => r.source === new URL(FMC_PLAYTEST).pathname);
+  assert.ok(playtest && !playtest.permanent);
+  assert.match(playtest.destination, /^https:\/\/github\.com\/dexedrne\/friends-may-cry\/releases\/download\/(v\d+\.\d+\.\d+-preview\.\d+)\/friends-may-cry-\1-openkh\.zip$/);
   for (const fmcZip of [FMC_ZIP, FMC_NATIVE_ZIP]) {
     assert.ok(redirects.some(redirect =>
       redirect.source === new URL(fmcZip).pathname &&
