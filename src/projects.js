@@ -780,10 +780,10 @@ export const projects = [
     kindPhone: 'KH2 OpenKH preview',
     boot: 'FMC OpenKH',
     blurb: 'OpenKH preview for Steam KH2 Final Mix. Play Friends Are Everything as Roxas, Xion, or Axel. Open Arena from the title screen for Combo Dummy or CPU Practice across 20 fighter selections. The native-runtime Arena Pack carries the newer Arena modes.',
-    url: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.3-openkh.zip',
+    url: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.4-openkh.zip',
     frame: false,
     links: [
-      { label: 'Download OpenKH 0.1.3', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.3-openkh.zip' },
+      { label: 'Download OpenKH 0.1.4', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.4-openkh.zip' },
       { label: 'Install guide on GitHub', href: 'https://github.com/dexedrne/friends-may-cry#install-with-openkh' },
       { label: 'Native Arena Pack', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-arena-pack.zip' },
       { label: 'Download source ZIP', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip' },
