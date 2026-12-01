@@ -784,6 +784,7 @@ export const projects = [
     frame: false,
     links: [
       { label: 'Download OpenKH 0.1.5', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.5-openkh.zip' },
+      { label: 'Download Arena playtest', href: 'https://vyvanse.beer/downloads/friends-may-cry-playtest.zip' },
       { label: 'Install guide on GitHub', href: 'https://github.com/dexedrne/friends-may-cry#install-with-openkh' },
       { label: 'Native Arena Pack', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-arena-pack.zip' },
       { label: 'Download source ZIP', href: 'https://vyvanse.beer/downloads/friends-may-cry-v0.1.0-source.zip' },
