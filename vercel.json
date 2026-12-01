@@ -6,6 +6,11 @@
   "functions": { "api/ask.js": { "maxDuration": 15 } },
   "redirects": [
     {
+      "source": "/downloads/friends-may-cry-v0.1.5-openkh.zip",
+      "destination": "https://rmc-download.dexedrne.workers.dev/friends-may-cry-v0.1.5-openkh.zip",
+      "permanent": false
+    },
+    {
       "source": "/downloads/friends-may-cry-v0.1.4-openkh.zip",
       "destination": "https://rmc-download.dexedrne.workers.dev/friends-may-cry-v0.1.4-openkh.zip",
       "permanent": false
